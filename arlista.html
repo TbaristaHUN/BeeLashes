@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <title>Szolgáltatások &amp; Árak | BeeLashes – Bucskó Beáta</title>
+
+    <style>
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .service-item.main-sub-title {
+            border-bottom: none;
+            margin-top: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .service-name {
+            flex-grow: 1;
+        }
+        .service-price {
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .payment-info {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem 1.5rem;
+            margin: 0.75rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+        .payment-methods li {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .payment-methods svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+    <div id="page-logo">
+        <a href="index.html">BeeLashes</a>
+    </div>
+    <nav aria-label="Fő navigáció">
+        <ul>
+            <li><a href="index.html">Főoldal</a></li>
+            <li><a href="arlista.html">Árlista</a></li>
+            <li><a href="foglalas.html">Időpontfoglalás</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main class="silk-like-bg">
+        <section class="services-section">
+            <div class="services-container">
+                <h2>Szolgáltatások &amp; Árak</h2>
+
+                <div class="services-grid">
+                    <div class="service-category">
+                        <h3>Szempilla</h3>
+
+                        <div class="service-item main-sub-title">
+                            <span class="service-name"><strong>3D szempilla</strong></span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">Építés</span>
+                            <span class="service-price">11.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">3 hetes töltés</span>
+                            <span class="service-price">10.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">2 hetes töltés</span>
+                            <span class="service-price">9.000 Ft</span>
+                        </div>
+
+                        <div class="service-item main-sub-title">
+                            <span class="service-name"><strong>4D szempilla</strong></span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">Építés</span>
+                            <span class="service-price">12.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">3 hetes töltés</span>
+                            <span class="service-price">11.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">2 hetes töltés</span>
+                            <span class="service-price">10.000 Ft</span>
+                        </div>
+
+                        <div class="service-item main-sub-title">
+                            <span class="service-name"><strong>5D szempilla</strong></span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">Építés</span>
+                            <span class="service-price">13.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">3 hetes töltés</span>
+                            <span class="service-price">12.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">2 hetes töltés</span>
+                            <span class="service-price">11.000 Ft</span>
+                        </div>
+
+                        <div class="service-item main-sub-title">
+                            <span class="service-name"><strong>6D szempilla</strong></span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">Építés</span>
+                            <span class="service-price">14.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">3 hetes töltés</span>
+                            <span class="service-price">13.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">2 hetes töltés</span>
+                            <span class="service-price">12.000 Ft</span>
+                        </div>
+
+                        <div class="service-item main-sub-title">
+                            <span class="service-name"><strong>7D szempilla</strong></span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">Építés</span>
+                            <span class="service-price">15.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">3 hetes töltés</span>
+                            <span class="service-price">14.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">2 hetes töltés</span>
+                            <span class="service-price">13.000 Ft</span>
+                        </div>
+
+                        <div class="service-item main-sub-title">
+                            <span class="service-name"><strong>8D szempilla</strong></span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">Építés</span>
+                            <span class="service-price">16.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">3 hetes töltés</span>
+                            <span class="service-price">15.000 Ft</span>
+                        </div>
+                        <div class="service-item indented">
+                            <span class="service-name">2 hetes töltés</span>
+                            <span class="service-price">14.000 Ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-info">
+                    <p><strong>Fizetési lehetőségek a szalonban</strong></p>
+
+                    <ul class="payment-methods">
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2" y="5" width="20" height="14" rx="3" />
+                                <path d="M2 10h20M6 15h4" />
+                            </svg>
+                            Bankkártya (Apple Pay, Google Pay)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2" y="6" width="20" height="12" rx="2" />
+                                <circle cx="12" cy="12" r="2.5" />
+                            </svg>
+                            Készpénz
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <ul>
+            <li>
+                <a href="https://www.instagram.com/beelashes.___/" target="_blank" rel="noopener noreferrer">
+                    <img src="icons/insta.png" alt="Instagram Logo">
+                </a>
+            </li>
+        </ul>
+        <p>&copy; 2026 BeeLashes – Bucskó Beáta. Minden jog fenntartva.</p>
+    </footer>
+</body>
+</html>
