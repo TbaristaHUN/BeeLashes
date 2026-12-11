@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <title>Admin – BeeLashes Foglalások &amp; Ráérések | Bucskó Beáta</title>
+    <style>
+        .admin-main {
+            flex: 1;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .admin-panel {
+            background: rgba(250, 246, 241, 0.96);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(30, 25, 22, 0.08);
+        }
+
+        .admin-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .admin-header h1,
+        .admin-panel h2 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .admin-header h1 {
+            font-size: 2rem;
+        }
+
+        .admin-panel h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .admin-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .controls-bar input[type="password"],
+        .controls-bar input[type="search"],
+        .controls-bar input[type="date"],
+        .controls-bar input[type="time"],
+        .controls-bar select,
+        .week-grid input[type="time"] {
+            padding: 0.6rem 0.85rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+        }
+
+        .controls-bar input[type="search"] {
+            min-width: 220px;
+            flex: 1;
+            max-width: 340px;
+        }
+
+        .action-btn {
+            padding: 0.58rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent-dark);
+            background-color: var(--accent-dark);
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background-color: #3A2F28;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-btn.secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border-color: var(--accent-gold);
+        }
+
+        .action-btn.secondary:hover:not(:disabled) {
+            background-color: var(--bg-secondary);
+        }
+
+        .action-btn.danger {
+            background-color: #8A1F1F;
+            border-color: #8A1F1F;
+            color: #FFFFFF;
+        }
+
+        .action-btn.danger:hover:not(:disabled) {
+            background-color: #6E1717;
+        }
+
+        .status-banner {
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.25rem;
+            font-size: 0.88rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .status-banner.error {
+            background-color: #FBEAEA;
+            border-color: #E5B7B7;
+            color: #8A1F1F;
+        }
+
+        .status-banner.success {
+            background-color: #E8F3EA;
+            border-color: #B7D9BE;
+            color: #1E4620;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        .day-card {
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 0.9rem;
+            background-color: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .day-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .day-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .day-times {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .hourly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        .hour-slot-card {
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 0.7rem 0.8rem;
+            background-color: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .hour-slot-card.free {
+            background-color: #E8F3EA;
+            border-color: #B7D9BE;
+        }
+
+        .hour-slot-card.busy {
+            background-color: #FBEAEA;
+            border-color: #E5B7B7;
+        }
+
+        .hour-slot-time {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        .hour-slot-meta {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            padding: 0.78rem 0.65rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: top;
+        }
+
+        th {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            background-color: rgba(239, 230, 220, 0.55);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.24rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .badge.confirmed {
+            background-color: #E8F3EA;
+            border-color: #B7D9BE;
+            color: #1E4620;
+        }
+
+        .badge.cancelled {
+            background-color: #FBEAEA;
+            border-color: #E5B7B7;
+            color: #8A1F1F;
+        }
+
+        .row-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+        }
+
+        .muted-small {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body class="silk-like-bg">
+    <header>
+        <div id="page-logo">
+            <a href="index.html">BeeLashes</a>
+        </div>
+        <nav aria-label="Fő navigáció">
+            <ul>
+                <li><a href="index.html">Főoldal</a></li>
+                <li><a href="arlista.html">Árlista</a></li>
+                <li><a href="foglalas.html">Időpontfoglalás</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <section class="admin-panel" aria-label="Adminisztráció és belépés">
+            <div class="admin-header">
+                <div>
+                    <h1>Foglalások &amp; Ráérések</h1>
+                    <p class="admin-subtitle">BeeLashes – Bucskó Beáta • Szalon adminisztráció</p>
+                </div>
+                <span id="bookingCount" class="badge">0 foglalás</span>
+            </div>
+
+            <div class="controls-bar">
+                <input type="password" id="adminPasswordInput" placeholder="Admin jelszó" autocomplete="current-password">
+                <button type="button" id="loginBtn" class="action-btn">Belépés &amp; Betöltés</button>
+                <button type="button" id="logoutBtn" class="action-btn secondary">Kilépés</button>
+                <button type="button" id="refreshBtn" class="action-btn secondary">Frissítés</button>
+            </div>
+
+            <div id="statusBanner" class="status-banner" role="status">
+                Add meg az admin jelszót, majd kattints a <strong>Belépés &amp; Betöltés</strong> gombra.
+            </div>
+        </section>
+
+        <section class="admin-panel" aria-label="Egész hetes ráérés beállítása">
+            <h2>Egész hetes ráérés (Hétfő – Vasárnap)</h2>
+            <p class="admin-subtitle">Állítsd be a hét napjaira a ráéréseket — a vendégek csak ezekből tudnak óránkénti időpontot foglalni.</p>
+
+            <div class="controls-bar" style="margin-top: 1rem;">
+                <label for="weekAnchorDate" class="muted-small">Hét kiválasztása (bármely nap):</label>
+                <input type="date" id="weekAnchorDate">
+
+                <label for="presetStart" class="muted-small">Alap sáv:</label>
+                <input type="time" id="presetStart" value="09:00">
+                <span class="muted-small">–</span>
+                <input type="time" id="presetEnd" value="17:00">
+
+                <button type="button" id="applyPresetBtn" class="action-btn secondary">Alkalmaz a hét napjaira</button>
+                <button type="button" id="saveWeekBtn" class="action-btn">Egész hét mentése</button>
+            </div>
+
+            <div id="weekGrid" class="week-grid"></div>
+        </section>
+
+        <section class="admin-panel" aria-label="Napi óránkénti lebontás">
+            <h2>Napi óránkénti lebontás</h2>
+            <p class="admin-subtitle">Óránkénti bontásban mutatja az adott nap ráéréseit és foglalásait.</p>
+
+            <div class="controls-bar" style="margin-top: 1rem;">
+                <label for="hourlyDateInput" class="muted-small">Nap:</label>
+                <input type="date" id="hourlyDateInput">
+                <button type="button" id="refreshHourlyBtn" class="action-btn secondary">Óránkénti nézet frissítése</button>
+            </div>
+
+            <div id="hourlyGrid" class="hourly-grid">
+                <span class="muted-small">Lépj be a napi óránkénti bontás megtekintéséhez.</span>
+            </div>
+        </section>
+
+        <section class="admin-panel" aria-label="Beérkezett foglalások">
+            <h2>Beérkezett foglalások</h2>
+
+            <div class="controls-bar">
+                <label for="statusFilter" class="muted-small">Státusz:</label>
+                <select id="statusFilter">
+                    <option value="all">Mind</option>
+                    <option value="pending">Függőben (pending)</option>
+                    <option value="confirmed">Megerősítve (confirmed)</option>
+                    <option value="cancelled">Lemondva (cancelled)</option>
+                </select>
+
+                <input type="search" id="searchInput" placeholder="Keresés név, telefon, e-mail vagy kezelés alapján...">
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Időpont</th>
+                            <th>Vendég</th>
+                            <th>Kapcsolat</th>
+                            <th>Szolgáltatás</th>
+                            <th>Státusz</th>
+                            <th>Megjegyzés</th>
+                            <th>Műveletek</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTbody">
+                        <tr>
+                            <td colspan="7" class="muted-small">A foglalások a belépés után jelennek meg.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <ul>
+            <li>
+                <a href="https://www.instagram.com/beelashes.___/" target="_blank">
+                    <img src="icons/insta.png" alt="Instagram Logo">
+                </a>
+            </li>
+        </ul>
+        <p>&copy; 2026 BeeLashes – Bucskó Beáta. Minden jog fenntartva.</p>
+    </footer>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:5001/api';
+        const STORAGE_KEY = 'beelashes_admin_pw';
+        const DAY_NAMES_HU = ['Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat', 'Vasárnap'];
+
+        const adminPasswordInput = document.getElementById('adminPasswordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const statusBanner = document.getElementById('statusBanner');
+        const bookingCount = document.getElementById('bookingCount');
+
+        const weekAnchorDate = document.getElementById('weekAnchorDate');
+        const presetStart = document.getElementById('presetStart');
+        const presetEnd = document.getElementById('presetEnd');
+        const applyPresetBtn = document.getElementById('applyPresetBtn');
+        const saveWeekBtn = document.getElementById('saveWeekBtn');
+        const weekGrid = document.getElementById('weekGrid');
+
+        const hourlyDateInput = document.getElementById('hourlyDateInput');
+        const refreshHourlyBtn = document.getElementById('refreshHourlyBtn');
+        const hourlyGrid = document.getElementById('hourlyGrid');
+
+        const statusFilter = document.getElementById('statusFilter');
+        const searchInput = document.getElementById('searchInput');
+        const bookingsTbody = document.getElementById('bookingsTbody');
+
+        let allBookings = [];
+        let weekDaysState = [];
+        let isBusy = false;
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function toIsoDate(d) {
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        }
+
+        function getMondayOfDate(dateStr) {
+            const parts = dateStr.split('-').map(Number);
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            const day = d.getDay();
+            const diffToMon = day === 0 ? -6 : 1 - day;
+            d.setDate(d.getDate() + diffToMon);
+            return d;
+        }
+
+        function buildWeekSkeleton(anchorStr) {
+            const monday = getMondayOfDate(anchorStr);
+            const list = [];
+            for (let i = 0; i < 7; i++) {
+                const current = new Date(monday);
+                current.setDate(monday.getDate() + i);
+                list.push({
+                    dayIndex: i,
+                    dayLabel: DAY_NAMES_HU[i],
+                    workDate: toIsoDate(current),
+                    enabled: false,
+                    startTime: '09:00',
+                    endTime: '17:00'
+                });
+            }
+            return list;
+        }
+
+        function parseHhMmToMinutes(hhmm) {
+            const [h, m] = String(hhmm || '00:00').slice(0, 5).split(':').map(Number);
+            if (Number.isNaN(h) || Number.isNaN(m)) return null;
+            return h * 60 + m;
+        }
+
+        function minutesToHhMm(mins) {
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return `${pad2(h)}:${pad2(m)}`;
+        }
+
+        function setBanner(text, type = '') {
+            statusBanner.textContent = text;
+            statusBanner.className = type ? `status-banner ${type}` : 'status-banner';
+        }
+
+        function setControlsDisabled(disabled) {
+            isBusy = disabled;
+            loginBtn.disabled = disabled;
+            logoutBtn.disabled = disabled;
+            refreshBtn.disabled = disabled;
+            applyPresetBtn.disabled = disabled;
+            saveWeekBtn.disabled = disabled;
+            refreshHourlyBtn.disabled = disabled;
+        }
+
+        function getActivePassword() {
+            return adminPasswordInput.value.trim() || sessionStorage.getItem(STORAGE_KEY) || '';
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;');
+        }
+
+        function renderWeekGrid() {
+            weekGrid.innerHTML = '';
+
+            for (const day of weekDaysState) {
+                const card = document.createElement('div');
+                card.className = 'day-card';
+                card.dataset.date = day.workDate;
+
+                card.innerHTML = `
+                    <div class="day-card-header">
+                        <span>${escapeHtml(day.dayLabel)} <span class="muted-small">(${escapeHtml(day.workDate.slice(5))})</span></span>
+                        <label class="day-toggle">
+                            <input type="checkbox" class="day-enabled" ${day.enabled ? 'checked' : ''}>
+                            <span>Nyitva</span>
+                        </label>
+                    </div>
+                    <div class="day-times">
+                        <input type="time" class="day-start" value="${escapeHtml(day.startTime)}" ${day.enabled ? '' : 'disabled'}>
+                        <span class="muted-small">–</span>
+                        <input type="time" class="day-end" value="${escapeHtml(day.endTime)}" ${day.enabled ? '' : 'disabled'}>
+                    </div>
+                `;
+
+                const chk = card.querySelector('.day-enabled');
+                const startInp = card.querySelector('.day-start');
+                const endInp = card.querySelector('.day-end');
+
+                chk.addEventListener('change', () => {
+                    day.enabled = chk.checked;
+                    startInp.disabled = !day.enabled;
+                    endInp.disabled = !day.enabled;
+                });
+
+                startInp.addEventListener('change', () => {
+                    day.startTime = startInp.value || '09:00';
+                });
+
+                endInp.addEventListener('change', () => {
+                    day.endTime = endInp.value || '17:00';
+                });
+
+                weekGrid.appendChild(card);
+            }
+        }
+
+        async function loadWeekAvailabilities() {
+            const pw = getActivePassword();
+            const anchor = weekAnchorDate.value || toIsoDate(new Date());
+            weekDaysState = buildWeekSkeleton(anchor);
+
+            if (!pw) {
+                renderWeekGrid();
+                return;
+            }
+
+            const fromDate = weekDaysState[0].workDate;
+            const toDate = weekDaysState[6].workDate;
+
+            try {
+                const res = await fetch(
+                    `${API_BASE}/admin/availabilities?from=${encodeURIComponent(fromDate)}&to=${encodeURIComponent(toDate)}`,
+                    { headers: { 'x-admin-password': pw } }
+                );
+                if (res.ok) {
+                    const data = await res.json();
+                    const rows = Array.isArray(data.availabilities) ? data.availabilities : [];
+                    for (const row of rows) {
+                        const target = weekDaysState.find((d) => d.workDate === row.work_date);
+                        if (target) {
+                            target.enabled = true;
+                            target.startTime = String(row.start_time).slice(0, 5);
+                            target.endTime = String(row.end_time).slice(0, 5);
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error('Week load hiba:', err);
+            }
+
+            renderWeekGrid();
+        }
+
+        async function saveWeekAvailabilities() {
+            if (isBusy) return;
+            const pw = getActivePassword();
+            if (!pw) {
+                setBanner('Előbb lépj be az admin jelszóval.', 'error');
+                return;
+            }
+
+            const weekStart = weekDaysState[0]?.workDate;
+            if (!weekStart) return;
+
+            for (const d of weekDaysState) {
+                if (d.enabled && d.endTime <= d.startTime) {
+                    setBanner(`${d.dayLabel} (${d.workDate}) napnál a záró időpont legyen későbbi a kezdésnél.`, 'error');
+                    return;
+                }
+            }
+
+            setControlsDisabled(true);
+            try {
+                const res = await fetch(`${API_BASE}/admin/availabilities/week`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-password': pw
+                    },
+                    body: JSON.stringify({
+                        weekStart,
+                        days: weekDaysState.map((d) => ({
+                            workDate: d.workDate,
+                            enabled: d.enabled,
+                            startTime: d.startTime,
+                            endTime: d.endTime
+                        }))
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.message || 'Nem sikerült menteni a heti ráérést.');
+                }
+                setBanner(data.message || 'Egész hetes ráérés mentve!', 'success');
+                setControlsDisabled(false);
+                await loadWeekAvailabilities();
+                await renderHourlyBreakdown();
+            } catch (err) {
+                setBanner(err.message, 'error');
+                setControlsDisabled(false);
+            }
+        }
+
+        async function renderHourlyBreakdown() {
+            const pw = getActivePassword();
+            const targetDate = hourlyDateInput.value || toIsoDate(new Date());
+            hourlyDateInput.value = targetDate;
+
+            if (!pw) {
+                hourlyGrid.innerHTML = '<span class="muted-small">Lépj be a napi óránkénti bontás megtekintéséhez.</span>';
+                return;
+            }
+
+            let dayAvails = [];
+            try {
+                const res = await fetch(
+                    `${API_BASE}/admin/availabilities?date=${encodeURIComponent(targetDate)}`,
+                    { headers: { 'x-admin-password': pw } }
+                );
+                if (res.ok) {
+                    const data = await res.json();
+                    dayAvails = Array.isArray(data.availabilities) ? data.availabilities : [];
+                }
+            } catch (err) {
+                console.error('Hourly availability hiba:', err);
+            }
+
+            const activeBookings = allBookings.filter((b) => {
+                if (b.status === 'cancelled' || !b.start_time) return false;
+                const localDate = new Date(b.start_time).toLocaleDateString('sv-SE', { timeZone: 'Europe/Budapest' });
+                return localDate === targetDate;
+            });
+
+            hourlyGrid.innerHTML = '';
+            for (let hour = 7; hour <= 21; hour++) {
+                const slotStart = new Date(`${targetDate}T${pad2(hour)}:00:00`);
+                const slotEnd = new Date(slotStart.getTime() + 60 * 60000);
+                const startMin = hour * 60;
+                const endMin = startMin + 60;
+
+                const isInAvailability = dayAvails.some((av) => {
+                    const avStart = parseHhMmToMinutes(av.start_time);
+                    const avEnd = parseHhMmToMinutes(av.end_time);
+                    return avStart !== null && avEnd !== null && startMin >= avStart && endMin <= avEnd;
+                });
+
+                const overlappingBooking = activeBookings.find((b) => {
+                    const bStart = new Date(b.start_time);
+                    const bEnd = b.end_time ? new Date(b.end_time) : new Date(bStart.getTime() + 60 * 60000);
+                    return slotStart < bEnd && slotEnd > bStart;
+                });
+
+                const card = document.createElement('div');
+                let stateClass = 'hour-slot-card';
+                let stateText = 'Nincs ráérés';
+                let detailText = `${minutesToHhMm(startMin)}–${minutesToHhMm(endMin)}`;
+
+                if (overlappingBooking) {
+                    stateClass += ' busy';
+                    stateText = 'Foglalt';
+                    detailText = `${overlappingBooking.customer_name || 'Vendég'} • ${overlappingBooking.service_name || ''}`;
+                } else if (isInAvailability) {
+                    stateClass += ' free';
+                    stateText = 'Szabad';
+                    detailText = `Ráérésen belül (${minutesToHhMm(startMin)}–${minutesToHhMm(endMin)})`;
+                }
+
+                card.className = stateClass;
+                card.innerHTML = `
+                    <div class="hour-slot-time">${escapeHtml(minutesToHhMm(startMin))} – ${escapeHtml(minutesToHhMm(endMin))}</div>
+                    <div><strong>${escapeHtml(stateText)}</strong></div>
+                    <div class="hour-slot-meta">${escapeHtml(detailText)}</div>
+                `;
+                hourlyGrid.appendChild(card);
+            }
+        }
+
+        function formatDateHu(iso) {
+            if (!iso) return '–';
+            return new Date(iso).toLocaleString('hu-HU', {
+                timeZone: 'Europe/Budapest',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function statusLabelHu(status) {
+            if (status === 'confirmed') return 'Megerősítve';
+            if (status === 'cancelled') return 'Lemondva';
+            return 'Függőben';
+        }
+
+        function getFilteredBookings() {
+            const statusVal = statusFilter.value;
+            const queryVal = searchInput.value.trim().toLowerCase();
+
+            return allBookings.filter((b) => {
+                if (statusVal !== 'all' && b.status !== statusVal) return false;
+                if (!queryVal) return true;
+                const haystack = [
+                    b.customer_name,
+                    b.customer_phone,
+                    b.customer_email,
+                    b.service_name,
+                    b.service_category,
+                    b.notes
+                ]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase();
+                return haystack.includes(queryVal);
+            });
+        }
+
+        function renderTable() {
+            const rows = getFilteredBookings();
+            bookingCount.textContent = `${rows.length} foglalás`;
+            bookingsTbody.innerHTML = '';
+
+            if (rows.length === 0) {
+                bookingsTbody.innerHTML = '<tr><td colspan="7" class="muted-small">Nincs a szűrésnek megfelelő foglalás.</td></tr>';
+                return;
+            }
+
+            for (const b of rows) {
+                const tr = document.createElement('tr');
+                tr.dataset.id = String(b.id);
+
+                const badgeClass =
+                    b.status === 'confirmed'
+                        ? 'badge confirmed'
+                        : b.status === 'cancelled'
+                            ? 'badge cancelled'
+                            : 'badge';
+
+                tr.innerHTML = `
+                    <td><strong>${escapeHtml(formatDateHu(b.start_time))}</strong></td>
+                    <td>${escapeHtml(b.customer_name || '–')}</td>
+                    <td>
+                        <div>${escapeHtml(b.customer_phone || '–')}</div>
+                        <div class="muted-small">${escapeHtml(b.customer_email || '')}</div>
+                    </td>
+                    <td>
+                        <div><strong>${escapeHtml(b.service_name || '–')}</strong></div>
+                        <div class="muted-small">${escapeHtml(b.price_text || '')}${b.duration_minutes ? ` • ${escapeHtml(b.duration_minutes)} perc` : ''}</div>
+                    </td>
+                    <td><span class="${badgeClass}">${escapeHtml(statusLabelHu(b.status))}</span></td>
+                    <td>${escapeHtml(b.notes || '–')}</td>
+                    <td>
+                        <div class="row-actions">
+                            <button type="button" class="action-btn secondary" data-action="status" data-status="confirmed">Megerősít</button>
+                            <button type="button" class="action-btn secondary" data-action="status" data-status="cancelled">Lemond</button>
+                            <button type="button" class="action-btn danger" data-action="delete">Töröl</button>
+                        </div>
+                    </td>
+                `;
+
+                bookingsTbody.appendChild(tr);
+            }
+        }
+
+        async function loadAll(showSuccessMsg = false) {
+            if (isBusy) return;
+            const pw = getActivePassword();
+            if (!pw) {
+                setBanner('Kérlek, add meg az admin jelszót!', 'error');
+                return;
+            }
+
+            setControlsDisabled(true);
+            setBanner('Adatok betöltése...');
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/bookings`, {
+                    headers: { 'x-admin-password': pw }
+                });
+                const data = await res.json();
+
+                if (res.status === 401) {
+                    sessionStorage.removeItem(STORAGE_KEY);
+                    allBookings = [];
+                    renderTable();
+                    await renderHourlyBreakdown();
+                    setBanner(data.message || 'Hibás admin jelszó.', 'error');
+                    return;
+                }
+
+                if (!res.ok) {
+                    throw new Error(data.message || 'Nem sikerült betölteni a foglalásokat.');
+                }
+
+                sessionStorage.setItem(STORAGE_KEY, pw);
+                adminPasswordInput.value = pw;
+                allBookings = Array.isArray(data.bookings) ? data.bookings : [];
+                renderTable();
+
+                setControlsDisabled(false);
+                await loadWeekAvailabilities();
+                await renderHourlyBreakdown();
+
+                if (showSuccessMsg) {
+                    setBanner(`Sikeres belépés! ${allBookings.length} foglalás és a heti ráérések betöltve.`, 'success');
+                } else {
+                    setBanner(`Naprakész állapot (${allBookings.length} összes foglalás).`);
+                }
+            } catch (err) {
+                console.error('Admin load hiba:', err);
+                setBanner(`Kapcsolódási hiba: ${err.message}`, 'error');
+                setControlsDisabled(false);
+            }
+        }
+
+        async function handleStatusChange(id, nextStatus) {
+            if (isBusy) return;
+            const pw = getActivePassword();
+            if (!pw) return setBanner('Előbb lépj be az admin jelszóval.', 'error');
+
+            setControlsDisabled(true);
+            try {
+                const res = await fetch(`${API_BASE}/admin/bookings/${id}/status`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-password': pw
+                    },
+                    body: JSON.stringify({ status: nextStatus })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Nem sikerült frissíteni a státuszt.');
+                setBanner(data.message || 'Státusz frissítve.', 'success');
+                setControlsDisabled(false);
+                await loadAll(false);
+            } catch (err) {
+                setBanner(err.message, 'error');
+                setControlsDisabled(false);
+            }
+        }
+
+        async function handleDelete(id) {
+            if (isBusy) return;
+            const pw = getActivePassword();
+            if (!pw) return setBanner('Előbb lépj be az admin jelszóval.', 'error');
+            if (!window.confirm('Biztosan véglegesen törlöd ezt a foglalást?')) return;
+
+            setControlsDisabled(true);
+            try {
+                const res = await fetch(`${API_BASE}/admin/bookings/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'x-admin-password': pw }
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Nem sikerült törölni a foglalást.');
+                setBanner(data.message || 'Foglalás törölve.', 'success');
+                setControlsDisabled(false);
+                await loadAll(false);
+            } catch (err) {
+                setBanner(err.message, 'error');
+                setControlsDisabled(false);
+            }
+        }
+
+        applyPresetBtn.addEventListener('click', () => {
+            const s = presetStart.value || '09:00';
+            const e = presetEnd.value || '17:00';
+            for (const day of weekDaysState) {
+                day.enabled = true;
+                day.startTime = s;
+                day.endTime = e;
+            }
+            renderWeekGrid();
+            setBanner('Alap ráérés alkalmazva a hét napjaira — ne felejtsd el elmenteni!', 'success');
+        });
+
+        saveWeekBtn.addEventListener('click', saveWeekAvailabilities);
+        weekAnchorDate.addEventListener('change', loadWeekAvailabilities);
+        refreshHourlyBtn.addEventListener('click', renderHourlyBreakdown);
+        hourlyDateInput.addEventListener('change', renderHourlyBreakdown);
+
+        bookingsTbody.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const tr = btn.closest('tr[data-id]');
+            const id = tr ? Number(tr.dataset.id) : 0;
+            if (!id) return;
+            if (btn.dataset.action === 'status') handleStatusChange(id, btn.dataset.status);
+            if (btn.dataset.action === 'delete') handleDelete(id);
+        });
+
+        loginBtn.addEventListener('click', () => loadAll(true));
+        refreshBtn.addEventListener('click', () => loadAll(false));
+        logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem(STORAGE_KEY);
+            adminPasswordInput.value = '';
+            allBookings = [];
+            renderTable();
+            loadWeekAvailabilities();
+            renderHourlyBreakdown();
+            setBanner('Kijelentkeztél az admin felületről.');
+        });
+
+        adminPasswordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loadAll(true);
+        });
+
+        statusFilter.addEventListener('change', renderTable);
+        searchInput.addEventListener('input', renderTable);
+
+        const todayStr = toIsoDate(new Date());
+        weekAnchorDate.value = todayStr;
+        hourlyDateInput.value = todayStr;
+        weekDaysState = buildWeekSkeleton(todayStr);
+        renderWeekGrid();
+
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            adminPasswordInput.value = saved;
+            loadAll(false);
+        }
+    </script>
+</body>
+</html>

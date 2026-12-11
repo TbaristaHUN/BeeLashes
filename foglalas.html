@@ -5,92 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css" />
-    <title>Időpontfoglalás | BeeLashes – Bucskó Beáta</title>
-
+    <title>Időpontfoglalás – BeeLashes | Bucskó Beáta</title>
     <style>
-        .booking-main {
-            flex: 1;
-            padding: 3.5rem 1.5rem 4.5rem;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .booking-card {
-            background: rgba(250, 246, 241, 0.94);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 2.4rem;
-            width: 100%;
-            max-width: 580px;
-            box-shadow: 0 12px 32px rgba(30, 25, 22, 0.08);
-            color: var(--text-primary);
-            font-family: var(--font-sans);
-        }
-
-        .booking-card h1 {
-            font-family: var(--font-serif);
-            color: var(--text-primary);
+        .booking-header {
             text-align: center;
-            margin-bottom: 0.35rem;
-            font-size: 2.2rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .booking-header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.1rem;
             font-weight: 600;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-        }
-
-        .booking-signature {
-            font-family: var(--font-script);
-            font-size: 2rem;
-            text-align: center;
-            color: var(--accent-gold);
+            color: var(--text-primary);
             margin-bottom: 0.35rem;
         }
 
-        .booking-card p.subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            font-size: 0.92rem;
+        .booking-specialist {
+            font-family: var(--font-script);
+            font-size: 2rem;
+            color: var(--accent-gold);
+            line-height: 1.2;
         }
 
-        .returning-banner {
+        .service-summary {
             display: none;
-            background: var(--bg-secondary);
-            border: 1px solid var(--accent-gold);
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 18px;
-            align-items: center;
             justify-content: space-between;
-            gap: 10px;
-        }
-
-        .returning-banner span {
-            color: var(--text-primary);
-            font-size: 0.88rem;
-        }
-
-        .returning-banner strong {
-            color: var(--text-primary);
-        }
-
-        .clear-btn {
-            background: transparent;
+            align-items: center;
+            background-color: var(--bg-secondary);
             border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.78rem;
-            font-family: var(--font-sans);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            margin-top: 0.65rem;
+            font-size: 0.88rem;
+            color: var(--text-primary);
         }
 
-        .clear-btn:hover {
-            border-color: var(--accent-gold);
-            color: var(--text-primary);
+        .service-summary.visible {
+            display: flex;
         }
 
         .form-group {
@@ -99,222 +56,152 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 0.45rem;
-            color: var(--text-primary);
+            font-size: 0.78rem;
             font-weight: 600;
-            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.45rem;
         }
 
-        .form-group select,
         .form-group input[type="text"],
         .form-group input[type="tel"],
         .form-group input[type="email"],
         .form-group input[type="date"],
+        .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 0.8rem 0.9rem;
-            border-radius: 8px;
+            padding: 0.78rem 0.95rem;
             border: 1px solid var(--border-subtle);
-            background: var(--bg-primary);
+            border-radius: 10px;
+            background-color: #FFFFFF;
             color: var(--text-primary);
-            font-size: 0.95rem;
             font-family: var(--font-sans);
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .form-group select:focus,
         .form-group input:focus,
+        .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
             border-color: var(--accent-gold);
-            background: #fff;
+            box-shadow: 0 0 0 3px rgba(184, 147, 101, 0.18);
         }
 
-        .time-slots {
+        .slots-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
-            gap: 0.6rem;
-            margin-top: 0.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+            gap: 0.55rem;
+            margin-top: 0.4rem;
         }
 
-        .slot-hint {
-            color: var(--text-secondary);
-            font-size: 0.86rem;
+        .slots-hint {
             grid-column: 1 / -1;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            padding: 0.6rem 0.2rem;
         }
 
         .slot-btn {
-            padding: 0.65rem;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-subtle);
+            padding: 0.6rem 0.5rem;
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            background-color: var(--bg-primary);
             color: var(--text-primary);
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
             font-family: var(--font-sans);
-            transition: 0.2s;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
         .slot-btn:hover:not(:disabled) {
-            border-color: var(--accent-gold);
+            background-color: var(--bg-accent-soft);
         }
 
-        .slot-btn.selected {
-            background: var(--accent-dark);
-            color: #fff;
+        .slot-btn.active {
+            background-color: var(--accent-dark);
             border-color: var(--accent-dark);
-            font-weight: 600;
+            color: #FFFFFF;
         }
 
         .slot-btn:disabled {
             opacity: 0.35;
-            cursor: not-allowed;
+            border-color: var(--border-subtle);
             text-decoration: line-through;
+            cursor: not-allowed;
         }
 
-        .gdpr-group {
-            display: flex;
+        .gdpr-label {
+            display: flex !important;
             align-items: flex-start;
-            gap: 0.7rem;
-            margin: 1.2rem 0 0.5rem;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+            gap: 0.6rem;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+            font-weight: 400 !important;
+            font-size: 0.84rem !important;
             line-height: 1.45;
+            cursor: pointer;
         }
 
-        .gdpr-group input[type="checkbox"] {
-            margin-top: 0.2rem;
-            width: 18px;
-            height: 18px;
+        .gdpr-label input[type="checkbox"] {
+            margin-top: 0.22rem;
             accent-color: var(--accent-gold);
-            cursor: pointer;
-            flex-shrink: 0;
         }
 
-        .gdpr-group a {
+        .gdpr-label a {
             color: var(--text-primary);
-            font-weight: 600;
             text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
-        .submit-btn {
+        .submit-booking-btn {
             width: 100%;
-            padding: 1rem;
-            background: var(--accent-dark);
-            color: #fff;
-            border: none;
-            border-radius: 999px;
-            font-size: 1rem;
-            font-weight: 600;
+            margin-top: 0.5rem;
+            padding: 0.95rem 1.5rem;
+            border: 1px solid var(--accent-dark);
+            border-radius: 50px;
+            background-color: var(--accent-dark);
+            color: #FFFFFF;
             font-family: var(--font-serif);
-            cursor: pointer;
-            margin-top: 1rem;
-            transition: 0.2s;
+            font-size: 1.08rem;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            letter-spacing: 0.14em;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.15s ease;
         }
 
-        .submit-btn:hover:not(:disabled) {
-            background: #3A2F28;
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: wait;
+        .submit-booking-btn:hover {
+            background-color: #3A2F28;
         }
 
         .status-msg {
-            margin-top: 1.2rem;
-            text-align: center;
-            font-weight: 500;
-            padding: 0.8rem;
-            border-radius: 6px;
+            margin-top: 1.1rem;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 1.5;
             display: none;
+        }
+
+        .status-msg.success {
+            display: block;
+            background-color: #E8F3EA;
+            border: 1px solid #B7D9BE;
+            color: #1E4620;
         }
 
         .status-msg.error {
             display: block;
-            background: rgba(180, 50, 40, 0.12);
-            color: #9e261d;
-            border: 1px solid #c94a40;
-        }
-
-        .confirmation-box {
-            display: none;
-            background: var(--bg-secondary);
-            border: 1px solid var(--accent-gold);
-            border-radius: 10px;
-            padding: 1.8rem;
-            text-align: center;
-        }
-
-        .confirmation-box h2 {
-            font-family: var(--font-serif);
-            color: var(--text-primary);
-            font-size: 1.45rem;
-            margin-bottom: 0.6rem;
-        }
-
-        .confirmation-sub {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .confirmation-details {
-            background: var(--bg-card);
-            border-radius: 8px;
-            padding: 1.2rem;
-            margin: 1.2rem 0;
-            text-align: left;
-            border-left: 4px solid var(--accent-gold);
-            line-height: 1.7;
-            font-size: 0.92rem;
-        }
-
-        .confirmation-details strong {
-            color: var(--text-primary);
-        }
-
-        .btn-calendar {
-            display: inline-block;
-            width: 100%;
-            padding: 0.85rem;
-            background: transparent;
-            border: 1px solid var(--accent-gold);
-            color: var(--text-primary);
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-            transition: 0.2s;
-            font-size: 0.9rem;
-        }
-
-        .btn-calendar:hover {
-            background: var(--bg-primary);
-        }
-
-        .btn-new-booking {
-            width: 100%;
-            padding: 0.8rem;
-            background: var(--accent-dark);
-            color: #fff;
-            border: none;
-            border-radius: 999px;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .btn-new-booking:hover {
-            background: #3A2F28;
-        }
-
-        .footer-policy-link {
-            color: var(--text-secondary);
+            background-color: #FBEAEA;
+            border: 1px solid #E5B7B7;
+            color: #8A1F1F;
         }
     </style>
 </head>
-<body>
 
+<body class="silk-like-bg">
     <header>
         <div id="page-logo">
             <a href="index.html">BeeLashes</a>
@@ -328,288 +215,300 @@
         </nav>
     </header>
 
-    <main class="booking-main silk-like-bg">
-        <div class="booking-card">
-            <p class="booking-signature">Bucskó Beáta</p>
-            <h1>Időpontfoglalás</h1>
-            <p class="subtitle">Válassz szolgáltatást és szabad időpontot</p>
-
-            <div id="returningGuestBanner" class="returning-banner">
-                <span>
-                    Üdv újra, <strong id="returningGuestName"></strong>! Korábbi adataidat előtöltöttük.
-                </span>
-                <button type="button" id="clearSavedGuestBtn" class="clear-btn">
-                    Adatok törlése
-                </button>
+    <main class="booking-main">
+        <section class="booking-card" aria-label="Időpontfoglalás űrlap">
+            <div class="booking-header">
+                <h1>Időpontfoglalás</h1>
+                <p id="specialistInfo" class="booking-specialist">Bucskó Beáta</p>
             </div>
 
             <form id="bookingForm">
                 <div class="form-group">
-                    <label for="serviceSelect">1. Szolgáltatás *</label>
-                    <select id="serviceSelect" required>
-                        <option value="">-- Válassz szolgáltatást --</option>
-
-                        <optgroup label="3D szempilla">
-                            <option value="3D szempilla – Építés (11.000 Ft)" data-duration="120">3D szempilla – Építés (11.000 Ft)</option>
-                            <option value="3D szempilla – 3 hetes töltés (10.000 Ft)" data-duration="90">3D szempilla – 3 hetes töltés (10.000 Ft)</option>
-                            <option value="3D szempilla – 2 hetes töltés (9.000 Ft)" data-duration="75">3D szempilla – 2 hetes töltés (9.000 Ft)</option>
-                        </optgroup>
-
-                        <optgroup label="4D szempilla">
-                            <option value="4D szempilla – Építés (12.000 Ft)" data-duration="120">4D szempilla – Építés (12.000 Ft)</option>
-                            <option value="4D szempilla – 3 hetes töltés (11.000 Ft)" data-duration="90">4D szempilla – 3 hetes töltés (11.000 Ft)</option>
-                            <option value="4D szempilla – 2 hetes töltés (10.000 Ft)" data-duration="75">4D szempilla – 2 hetes töltés (10.000 Ft)</option>
-                        </optgroup>
-
-                        <optgroup label="5D szempilla">
-                            <option value="5D szempilla – Építés (13.000 Ft)" data-duration="120">5D szempilla – Építés (13.000 Ft)</option>
-                            <option value="5D szempilla – 3 hetes töltés (12.000 Ft)" data-duration="90">5D szempilla – 3 hetes töltés (12.000 Ft)</option>
-                            <option value="5D szempilla – 2 hetes töltés (11.000 Ft)" data-duration="75">5D szempilla – 2 hetes töltés (11.000 Ft)</option>
-                        </optgroup>
-
-                        <optgroup label="6D szempilla">
-                            <option value="6D szempilla – Építés (14.000 Ft)" data-duration="150">6D szempilla – Építés (14.000 Ft)</option>
-                            <option value="6D szempilla – 3 hetes töltés (13.000 Ft)" data-duration="105">6D szempilla – 3 hetes töltés (13.000 Ft)</option>
-                            <option value="6D szempilla – 2 hetes töltés (12.000 Ft)" data-duration="90">6D szempilla – 2 hetes töltés (12.000 Ft)</option>
-                        </optgroup>
-
-                        <optgroup label="7D szempilla">
-                            <option value="7D szempilla – Építés (15.000 Ft)" data-duration="150">7D szempilla – Építés (15.000 Ft)</option>
-                            <option value="7D szempilla – 3 hetes töltés (14.000 Ft)" data-duration="105">7D szempilla – 3 hetes töltés (14.000 Ft)</option>
-                            <option value="7D szempilla – 2 hetes töltés (13.000 Ft)" data-duration="90">7D szempilla – 2 hetes töltés (13.000 Ft)</option>
-                        </optgroup>
-
-                        <optgroup label="8D szempilla">
-                            <option value="8D szempilla – Építés (16.000 Ft)" data-duration="150">8D szempilla – Építés (16.000 Ft)</option>
-                            <option value="8D szempilla – 3 hetes töltés (15.000 Ft)" data-duration="120">8D szempilla – 3 hetes töltés (15.000 Ft)</option>
-                            <option value="8D szempilla – 2 hetes töltés (14.000 Ft)" data-duration="90">8D szempilla – 2 hetes töltés (14.000 Ft)</option>
-                        </optgroup>
+                    <label for="serviceSelect">Szolgáltatás *</label>
+                    <select id="serviceSelect" name="serviceId" required>
+                        <option value="">Szolgáltatások betöltése...</option>
                     </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="dateInput">2. Dátum *</label>
-                    <input type="date" id="dateInput" required>
-                </div>
-
-                <div class="form-group">
-                    <label>3. Szabad időpontok *</label>
-                    <div id="timeSlotsContainer" class="time-slots">
-                        <span class="slot-hint">Válassz szolgáltatást és dátumot az idősávokhoz!</span>
+                    <div id="serviceSummary" class="service-summary">
+                        <span id="summaryDuration">Időtartam: –</span>
+                        <strong id="summaryPrice">Ár: –</strong>
                     </div>
-                    <input type="hidden" id="selectedTime" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="customerName">4. Teljes neved *</label>
-                    <input type="text" id="customerName" placeholder="Pl. Kovács Nóra" required>
+                    <label for="dateInput">Dátum *</label>
+                    <input type="date" id="dateInput" name="date" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="customerPhone">5. Telefonszámod *</label>
-                    <input type="tel" id="customerPhone" placeholder="+36 30 123 4567" required>
+                    <label>Elérhető időpontok *</label>
+                    <div id="slotsContainer" class="slots-grid">
+                        <span class="slots-hint">Válassz szolgáltatást és dátumot az idősávok megjelenítéséhez.</span>
+                    </div>
+                    <input type="hidden" id="selectedStartTime" name="startTime" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="customerEmail">6. E-mail címed (visszaigazoláshoz) *</label>
-                    <input type="email" id="customerEmail" placeholder="pelda@gmail.com" required>
+                    <label for="customerName">Teljes név *</label>
+                    <input type="text" id="customerName" name="customerName" placeholder="Pl. Kiss Anna" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Telefonszám *</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" placeholder="+36 30 123 4567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">E-mail cím (visszaigazoláshoz)</label>
+                    <input type="email" id="customerEmail" name="customerEmail" placeholder="anna@pelda.hu">
                 </div>
 
                 <div class="form-group">
                     <label for="notes">Megjegyzés (opcionális)</label>
-                    <textarea id="notes" rows="2" placeholder="Pl. érzékeny szem, töltés esedékes, kívánt ív..."></textarea>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Pl. más szalonból érkezem töltésre..."></textarea>
                 </div>
 
-                <div class="gdpr-group">
-                    <input type="checkbox" id="gdprConsent" required>
-                    <label for="gdprConsent">
-                        Elolvastam és elfogadom az <a href="gdpr.html" target="_blank" rel="noopener noreferrer">Adatkezelési tájékoztatót</a>, és hozzájárulok adataim időpontfoglalás céljából történő kezeléséhez. *
+                <div class="form-group">
+                    <label class="gdpr-label">
+                        <input type="checkbox" id="gdprAccept" required>
+                        <span>Elolvastam és elfogadom az <a href="gdpr.html" target="_blank">adatkezelési tájékoztatót (GDPR)</a>. *</span>
                     </label>
                 </div>
 
-                <button type="submit" class="submit-btn">Időpont lefoglalása</button>
-                <div id="statusMessage" class="status-msg"></div>
+                <button type="submit" class="submit-booking-btn">Időpont lefoglalása</button>
+                <div id="statusBox" class="status-msg" role="status"></div>
             </form>
-
-            <div id="confirmationBox" class="confirmation-box">
-                <h2>&#10003; Foglalási szándék rögzítve</h2>
-                <p class="confirmation-sub">A megadott adatok alapján az alábbi összegző készült el:</p>
-
-                <div id="confirmationDetails" class="confirmation-details"></div>
-
-                <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-calendar">+ Hozzáadás a Google Naptárhoz</a>
-                <button type="button" class="btn-new-booking" onclick="resetBookingView()">Új időpont foglalása</button>
-            </div>
-        </div>
+        </section>
     </main>
 
     <footer>
         <ul>
             <li>
-                <a href="https://www.instagram.com/beelashes.___/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.instagram.com/beelashes.___/" target="_blank">
                     <img src="icons/insta.png" alt="Instagram Logo">
                 </a>
             </li>
         </ul>
-        <p>&copy; 2026 BeeLashes – Bucskó Beáta. Minden jog fenntartva. &bull; <a href="gdpr.html" class="footer-policy-link">Adatkezelési tájékoztató</a></p>
+        <p>&copy; 2026 BeeLashes – Bucskó Beáta. Minden jog fenntartva.</p>
     </footer>
 
     <script>
-        const SAVED_GUEST_KEY = 'beeLashesGuestProfile';
+        const API_BASE = 'http://127.0.0.1:5001/api';
 
-        const bookingForm = document.getElementById('bookingForm');
-        const confirmationBox = document.getElementById('confirmationBox');
+        const specialistInfo = document.getElementById('specialistInfo');
         const serviceSelect = document.getElementById('serviceSelect');
+        const serviceSummary = document.getElementById('serviceSummary');
+        const summaryDuration = document.getElementById('summaryDuration');
+        const summaryPrice = document.getElementById('summaryPrice');
         const dateInput = document.getElementById('dateInput');
-        const timeSlotsContainer = document.getElementById('timeSlotsContainer');
-        const selectedTimeInput = document.getElementById('selectedTime');
-        const statusMessage = document.getElementById('statusMessage');
+        const slotsContainer = document.getElementById('slotsContainer');
+        const selectedStartTimeInput = document.getElementById('selectedStartTime');
+        const bookingForm = document.getElementById('bookingForm');
+        const statusBox = document.getElementById('statusBox');
 
-        const todayStr = new Date().toISOString().split('T')[0];
-        dateInput.min = todayStr;
+        let servicesCache = [];
 
-        const defaultHours = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+        function showStatus(message, type) {
+            statusBox.textContent = message;
+            statusBox.className = `status-msg ${type}`;
+        }
 
-        function renderSlots() {
-            selectedTimeInput.value = '';
-            if (!serviceSelect.value || !dateInput.value) {
-                timeSlotsContainer.innerHTML = '<span class="slot-hint">Válassz szolgáltatást és dátumot az idősávokhoz!</span>';
+        function pad2(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function getTodayStr() {
+            const now = new Date();
+            return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+        }
+
+        function updateServiceSummary() {
+            const selected = servicesCache.find((s) => String(s.id) === String(serviceSelect.value));
+            if (!selected) {
+                serviceSummary.classList.remove('visible');
+                return;
+            }
+            summaryDuration.textContent = `Időtartam: kb. ${selected.duration_minutes} perc`;
+            summaryPrice.textContent = `Ár: ${selected.price_text}`;
+            serviceSummary.classList.add('visible');
+        }
+
+        async function loadInitData() {
+            try {
+                const res = await fetch(`${API_BASE}/bookings/init-data`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Hiba a szolgáltatások betöltésekor.');
+
+                if (data.specialistName) {
+                    specialistInfo.textContent = data.specialistName;
+                }
+
+                servicesCache = data.services || [];
+                serviceSelect.innerHTML = '<option value="">-- Válassz kezelést --</option>';
+
+                const grouped = new Map();
+                for (const srv of servicesCache) {
+                    const cat = srv.category || 'Szolgáltatások';
+                    if (!grouped.has(cat)) grouped.set(cat, []);
+                    grouped.get(cat).push(srv);
+                }
+
+                for (const [category, items] of grouped.entries()) {
+                    const optgroup = document.createElement('optgroup');
+                    optgroup.label = category;
+
+                    for (const srv of items) {
+                        const opt = document.createElement('option');
+                        opt.value = srv.id;
+                        opt.textContent = `${srv.name} (${srv.price_text})`;
+                        optgroup.appendChild(opt);
+                    }
+                    serviceSelect.appendChild(optgroup);
+                }
+            } catch (err) {
+                console.error(err);
+                serviceSelect.innerHTML = '<option value="">Nem sikerült betölteni a szolgáltatásokat</option>';
+                showStatus(err.message, 'error');
+            }
+        }
+
+        function isSlotBusy(slotStart, slotEnd, busySlots) {
+            return busySlots.some((b) => {
+                const bStart = new Date(b.start_time);
+                const bEnd = new Date(b.end_time);
+                return slotStart < bEnd && slotEnd > bStart;
+            });
+        }
+
+        async function loadAvailableSlots(dateStr) {
+            selectedStartTimeInput.value = '';
+            slotsContainer.innerHTML = '<span class="slots-hint">Időpontok betöltése...</span>';
+
+            if (!dateStr) {
+                slotsContainer.innerHTML = '<span class="slots-hint">Válassz dátumot az idősávok megjelenítéséhez.</span>';
                 return;
             }
 
-            const chosenDateObj = new Date(`${dateInput.value}T00:00:00`);
-            if (chosenDateObj.getDay() === 0) {
-                timeSlotsContainer.innerHTML = '<span class="slot-hint">Vasárnap szünnap. Válassz másik napot!</span>';
-                return;
-            }
-
-            timeSlotsContainer.innerHTML = defaultHours.map(timeStr =>
-                `<button type="button" class="slot-btn" onclick="selectTime(this, '${timeStr}')">${timeStr}</button>`
-            ).join('');
-        }
-
-        function selectTime(btn, timeStr) {
-            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            selectedTimeInput.value = timeStr;
-        }
-
-        serviceSelect.addEventListener('change', renderSlots);
-        dateInput.addEventListener('change', renderSlots);
-
-        function saveGuestProfile(data) {
-            localStorage.setItem(SAVED_GUEST_KEY, JSON.stringify({
-                serviceValue: data.serviceValue,
-                customerName: data.customerName,
-                customerPhone: data.customerPhone,
-                customerEmail: data.customerEmail
-            }));
-        }
-
-        function loadGuestProfile() {
-            const raw = localStorage.getItem(SAVED_GUEST_KEY);
-            if (!raw) return;
+            const selectedService = servicesCache.find((s) => String(s.id) === String(serviceSelect.value));
+            const durationMinutes = selectedService ? Number(selectedService.duration_minutes) : 60;
 
             try {
-                const saved = JSON.parse(raw);
-                const banner = document.getElementById('returningGuestBanner');
-                const nameLabel = document.getElementById('returningGuestName');
+                const res = await fetch(`${API_BASE}/bookings/available-slots?date=${encodeURIComponent(dateStr)}`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Hiba az időpontok lekérdezésekor.');
 
-                if (saved.customerName && banner && nameLabel) {
-                    nameLabel.textContent = saved.customerName;
-                    banner.style.display = 'flex';
+                const availabilities = Array.isArray(data.availabilities) ? data.availabilities : [];
+                const busySlots = Array.isArray(data.busySlots) ? data.busySlots : [];
+
+                if (!data.isOpen || availabilities.length === 0) {
+                    slotsContainer.innerHTML = '<span class="slots-hint">Erre a napra nincs megnyitott ráérés. Válassz másik napot!</span>';
+                    return;
                 }
 
-                if (saved.serviceValue && [...serviceSelect.options].some(o => o.value === saved.serviceValue)) {
-                    serviceSelect.value = saved.serviceValue;
+                const now = new Date();
+                slotsContainer.innerHTML = '';
+                let hasAnySlot = false;
+                const seenKeys = new Set();
+
+                for (const avail of availabilities) {
+                    const startStr = String(avail.start_time || '').slice(0, 5); // "HH:MM"
+                    const endStr = String(avail.end_time || '').slice(0, 5);     // "HH:MM"
+                    if (!startStr || !endStr) continue;
+
+                    const rangeStart = new Date(`${dateStr}T${startStr}:00`);
+                    const rangeEnd = new Date(`${dateStr}T${endStr}:00`);
+                    if (Number.isNaN(rangeStart.getTime()) || Number.isNaN(rangeEnd.getTime())) continue;
+
+                    // Óránkénti (60 perces) bontás
+                    for (let t = new Date(rangeStart); t < rangeEnd; t = new Date(t.getTime() + 60 * 60000)) {
+                        const slotEnd = new Date(t.getTime() + durationMinutes * 60000);
+                        if (slotEnd > rangeEnd) continue;
+
+                        const key = t.toISOString();
+                        if (seenKeys.has(key)) continue;
+                        seenKeys.add(key);
+
+                        hasAnySlot = true;
+                        const label = `${pad2(t.getHours())}:${pad2(t.getMinutes())}`;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'slot-btn';
+                        btn.textContent = label;
+
+                        const isPast = t <= now;
+                        if (isPast || isSlotBusy(t, slotEnd, busySlots)) {
+                            btn.disabled = true;
+                        } else {
+                            btn.addEventListener('click', () => {
+                                document.querySelectorAll('.slot-btn.active').forEach((el) => el.classList.remove('active'));
+                                btn.classList.add('active');
+                                selectedStartTimeInput.value = t.toISOString();
+                            });
+                        }
+
+                        slotsContainer.appendChild(btn);
+                    }
                 }
 
-                document.getElementById('customerName').value = saved.customerName || '';
-                document.getElementById('customerPhone').value = saved.customerPhone || '';
-                document.getElementById('customerEmail').value = saved.customerEmail || '';
-                if (serviceSelect.value && dateInput.value) {
-                    renderSlots();
+                if (!hasAnySlot) {
+                    slotsContainer.innerHTML = '<span class="slots-hint">A beállított ráérésbe a választott kezelés időtartama már nem fér bele.</span>';
                 }
-            } catch (e) {
-                localStorage.removeItem(SAVED_GUEST_KEY);
+            } catch (err) {
+                console.error(err);
+                slotsContainer.innerHTML = '<span class="slots-hint">Hiba történt az időpontok betöltésekor.</span>';
+                showStatus(err.message, 'error');
             }
         }
 
-        document.getElementById('clearSavedGuestBtn')?.addEventListener('click', () => {
-            localStorage.removeItem(SAVED_GUEST_KEY);
-            document.getElementById('returningGuestBanner').style.display = 'none';
-            resetBookingView(false);
+        serviceSelect.addEventListener('change', () => {
+            updateServiceSummary();
+            if (dateInput.value) loadAvailableSlots(dateInput.value);
         });
 
-        window.addEventListener('DOMContentLoaded', loadGuestProfile);
+        dateInput.addEventListener('change', () => {
+            loadAvailableSlots(dateInput.value);
+        });
 
-        function buildGoogleCalendarUrl(title, startDateObj, durationMinutes, details) {
-            const endDateObj = new Date(startDateObj.getTime() + durationMinutes * 60000);
-            const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-            const params = new URLSearchParams({
-                action: 'TEMPLATE',
-                text: title,
-                dates: `${fmt(startDateObj)}/${fmt(endDateObj)}`,
-                details: details,
-                location: 'BeeLashes – Bucskó Beáta'
-            });
-            return `https://calendar.google.com/calendar/render?${params.toString()}`;
-        }
-
-        bookingForm.addEventListener('submit', (e) => {
+        bookingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            statusMessage.className = 'status-msg';
-            statusMessage.style.display = 'none';
+            statusBox.className = 'status-msg';
 
-            if (!selectedTimeInput.value) {
-                statusMessage.textContent = 'Kérlek válassz egy szabad időpontot!';
-                statusMessage.classList.add('error');
+            if (!selectedStartTimeInput.value) {
+                showStatus('Kérlek, válassz ki egy szabad időpontot a listából!', 'error');
                 return;
             }
 
-            const selectedOpt = serviceSelect.options[serviceSelect.selectedIndex];
-            const duration = Number(selectedOpt.getAttribute('data-duration')) || 60;
-            const startObj = new Date(`${dateInput.value}T${selectedTimeInput.value}:00`);
-
             const payload = {
-                serviceValue: serviceSelect.value,
-                date: dateInput.value,
-                time: selectedTimeInput.value,
+                serviceId: Number(serviceSelect.value),
                 customerName: document.getElementById('customerName').value.trim(),
                 customerPhone: document.getElementById('customerPhone').value.trim(),
                 customerEmail: document.getElementById('customerEmail').value.trim(),
+                startTime: selectedStartTimeInput.value,
                 notes: document.getElementById('notes').value.trim()
             };
 
-            saveGuestProfile(payload);
+            try {
+                const res = await fetch(`${API_BASE}/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Nem sikerült menteni a foglalást.');
 
-            document.getElementById('confirmationDetails').innerHTML = `
-                <div><strong>Vendég:</strong> ${payload.customerName}</div>
-                <div><strong>Szolgáltatás:</strong> ${payload.serviceValue}</div>
-                <div><strong>Időpont:</strong> ${payload.date} ${payload.time}</div>
-                <div><strong>Telefon:</strong> ${payload.customerPhone}</div>
-                ${payload.notes ? `<div><strong>Megjegyzés:</strong> ${payload.notes}</div>` : ''}
-            `;
-
-            document.getElementById('googleCalendarBtn').href = buildGoogleCalendarUrl(
-                `BeeLashes – ${payload.serviceValue}`,
-                startObj,
-                duration,
-                `Vendég: ${payload.customerName}, Tel: ${payload.customerPhone}`
-            );
-
-            bookingForm.style.display = 'none';
-            confirmationBox.style.display = 'block';
+                showStatus(data.message || 'Időpont sikeresen lefoglalva! Várunk szeretettel a szalonban.', 'success');
+                bookingForm.reset();
+                dateInput.min = getTodayStr();
+                serviceSummary.classList.remove('visible');
+                selectedStartTimeInput.value = '';
+                slotsContainer.innerHTML = '<span class="slots-hint">Válassz szolgáltatást és dátumot az idősávok megjelenítéséhez.</span>';
+            } catch (err) {
+                console.error(err);
+                showStatus(err.message, 'error');
+            }
         });
 
-        function resetBookingView(keepProfile = true) {
-            bookingForm.reset();
-            selectedTimeInput.value = '';
-            timeSlotsContainer.innerHTML = '<span class="slot-hint">Válassz szolgáltatást és dátumot az idősávokhoz!</span>';
-            confirmationBox.style.display = 'none';
-            bookingForm.style.display = 'block';
-            if (keepProfile) loadGuestProfile();
-        }
+        dateInput.min = getTodayStr();
+        loadInitData();
     </script>
 </body>
 </html>
