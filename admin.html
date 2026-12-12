@@ -43,17 +43,18 @@
         .admin-panel h2 {
             font-family: var(--font-serif);
             font-weight: 600;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--text-primary);
+            line-height: 1.25;
         }
 
         .admin-header h1 {
-            font-size: 2rem;
+            font-size: clamp(1.25rem, 4.2vw, 2rem);
         }
 
         .admin-panel h2 {
-            font-size: 1.45rem;
+            font-size: clamp(1.1rem, 3.6vw, 1.45rem);
             margin-bottom: 0.4rem;
         }
 
@@ -69,6 +70,13 @@
             gap: 0.75rem;
             align-items: center;
             margin-bottom: 1.1rem;
+        }
+
+        .time-range-group {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
         }
 
         .controls-bar input[type="password"],
@@ -90,6 +98,26 @@
             min-width: 220px;
             flex: 1;
             max-width: 340px;
+        }
+
+        .password-change-box {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px dashed var(--border-subtle);
+            display: none;
+        }
+
+        .password-change-box.visible {
+            display: block;
+        }
+
+        .password-change-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 0.65rem;
         }
 
         .action-btn {
@@ -295,6 +323,46 @@
             font-size: 0.8rem;
             color: var(--text-secondary);
         }
+
+        @media (max-width: 640px) {
+            .admin-main {
+                padding: 1.25rem 0.75rem 3rem;
+                gap: 1.25rem;
+            }
+
+            .admin-panel {
+                padding: 1.25rem 1rem;
+                border-radius: 12px;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+            }
+
+            .controls-bar input[type="password"],
+            .controls-bar input[type="search"],
+            .controls-bar input[type="date"],
+            .controls-bar select,
+            .controls-bar .action-btn {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .time-range-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .time-range-group input[type="time"] {
+                flex: 1;
+            }
+
+            .hourly-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
     </style>
 </head>
 <body class="silk-like-bg">
@@ -331,6 +399,15 @@
             <div id="statusBanner" class="status-banner" role="status">
                 Add meg az admin jelszót, majd kattints a <strong>Belépés &amp; Betöltés</strong> gombra.
             </div>
+
+            <div id="passwordChangeBox" class="password-change-box">
+                <div class="password-change-title">Admin jelszó módosítása</div>
+                <div class="controls-bar" style="margin-bottom: 0;">
+                    <input type="password" id="newPasswordInput" placeholder="Új jelszó (min. 6 karakter)" autocomplete="new-password">
+                    <input type="password" id="confirmNewPasswordInput" placeholder="Új jelszó megerősítése" autocomplete="new-password">
+                    <button type="button" id="changePasswordBtn" class="action-btn secondary">Jelszó mentése</button>
+                </div>
+            </div>
         </section>
 
         <section class="admin-panel" aria-label="Egész hetes ráérés beállítása">
@@ -341,10 +418,12 @@
                 <label for="weekAnchorDate" class="muted-small">Hét kiválasztása (bármely nap):</label>
                 <input type="date" id="weekAnchorDate">
 
-                <label for="presetStart" class="muted-small">Alap sáv:</label>
-                <input type="time" id="presetStart" value="09:00">
-                <span class="muted-small">–</span>
-                <input type="time" id="presetEnd" value="17:00">
+                <div class="time-range-group">
+                    <label for="presetStart" class="muted-small">Alap sáv:</label>
+                    <input type="time" id="presetStart" value="09:00">
+                    <span class="muted-small">–</span>
+                    <input type="time" id="presetEnd" value="17:00">
+                </div>
 
                 <button type="button" id="applyPresetBtn" class="action-btn secondary">Alkalmaz a hét napjaira</button>
                 <button type="button" id="saveWeekBtn" class="action-btn">Egész hét mentése</button>
@@ -429,6 +508,11 @@
         const statusBanner = document.getElementById('statusBanner');
         const bookingCount = document.getElementById('bookingCount');
 
+        const passwordChangeBox = document.getElementById('passwordChangeBox');
+        const newPasswordInput = document.getElementById('newPasswordInput');
+        const confirmNewPasswordInput = document.getElementById('confirmNewPasswordInput');
+        const changePasswordBtn = document.getElementById('changePasswordBtn');
+
         const weekAnchorDate = document.getElementById('weekAnchorDate');
         const presetStart = document.getElementById('presetStart');
         const presetEnd = document.getElementById('presetEnd');
@@ -508,6 +592,7 @@
             applyPresetBtn.disabled = disabled;
             saveWeekBtn.disabled = disabled;
             refreshHourlyBtn.disabled = disabled;
+            changePasswordBtn.disabled = disabled;
         }
 
         function getActivePassword() {
@@ -834,10 +919,12 @@
 
                 if (res.status === 401) {
                     sessionStorage.removeItem(STORAGE_KEY);
+                    passwordChangeBox.classList.remove('visible');
                     allBookings = [];
                     renderTable();
                     await renderHourlyBreakdown();
                     setBanner(data.message || 'Hibás admin jelszó.', 'error');
+                    setControlsDisabled(false);
                     return;
                 }
 
@@ -847,6 +934,7 @@
 
                 sessionStorage.setItem(STORAGE_KEY, pw);
                 adminPasswordInput.value = pw;
+                passwordChangeBox.classList.add('visible');
                 allBookings = Array.isArray(data.bookings) ? data.bookings : [];
                 renderTable();
 
@@ -862,6 +950,47 @@
             } catch (err) {
                 console.error('Admin load hiba:', err);
                 setBanner(`Kapcsolódási hiba: ${err.message}`, 'error');
+                setControlsDisabled(false);
+            }
+        }
+
+        async function handlePasswordChange() {
+            if (isBusy) return;
+            const currentPw = getActivePassword();
+            const nextPw = newPasswordInput.value.trim();
+            const confirmPw = confirmNewPasswordInput.value.trim();
+
+            if (!currentPw) {
+                return setBanner('Előbb lépj be a jelenlegi admin jelszóval.', 'error');
+            }
+            if (nextPw.length < 6) {
+                return setBanner('Az új jelszónak legalább 6 karakter hosszúnak kell lennie.', 'error');
+            }
+            if (nextPw !== confirmPw) {
+                return setBanner('A két új jelszó nem egyezik meg.', 'error');
+            }
+
+            setControlsDisabled(true);
+            try {
+                const res = await fetch(`${API_BASE}/admin/change-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-password': currentPw
+                    },
+                    body: JSON.stringify({ newPassword: nextPw })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Nem sikerült módosítani a jelszót.');
+
+                sessionStorage.setItem(STORAGE_KEY, nextPw);
+                adminPasswordInput.value = nextPw;
+                newPasswordInput.value = '';
+                confirmNewPasswordInput.value = '';
+                setBanner(data.message || 'Az admin jelszó sikeresen megváltozott!', 'success');
+            } catch (err) {
+                setBanner(err.message, 'error');
+            } finally {
                 setControlsDisabled(false);
             }
         }
@@ -927,6 +1056,7 @@
             setBanner('Alap ráérés alkalmazva a hét napjaira — ne felejtsd el elmenteni!', 'success');
         });
 
+        changePasswordBtn.addEventListener('click', handlePasswordChange);
         saveWeekBtn.addEventListener('click', saveWeekAvailabilities);
         weekAnchorDate.addEventListener('change', loadWeekAvailabilities);
         refreshHourlyBtn.addEventListener('click', renderHourlyBreakdown);
@@ -947,6 +1077,9 @@
         logoutBtn.addEventListener('click', () => {
             sessionStorage.removeItem(STORAGE_KEY);
             adminPasswordInput.value = '';
+            newPasswordInput.value = '';
+            confirmNewPasswordInput.value = '';
+            passwordChangeBox.classList.remove('visible');
             allBookings = [];
             renderTable();
             loadWeekAvailabilities();
