@@ -3,20 +3,68 @@ const pool = require('../config/db');
 
 const router = express.Router();
 
-function requireAdmin(req, res, next) {
-    const provided = req.header('x-admin-password');
-    const expected = process.env.ADMIN_PASSWORD;
+async function getCurrentAdminPassword() {
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS admin_settings (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+    `);
 
-    if (!expected) {
-        return res.status(500).json({ message: 'Hiányzik az ADMIN_PASSWORD a .env fájlból.' });
+    const res = await pool.query(
+        'SELECT value FROM admin_settings WHERE key = $1',
+        ['admin_password']
+    );
+
+    if (res.rows.length > 0 && res.rows[0].value) {
+        return res.rows[0].value;
     }
-    if (!provided || provided !== expected) {
-        return res.status(401).json({ message: 'Hibás vagy hiányzó admin jelszó.' });
+
+    return process.env.ADMIN_PASSWORD || '';
+}
+
+async function requireAdmin(req, res, next) {
+    try {
+        const provided = req.header('x-admin-password');
+        const expected = await getCurrentAdminPassword();
+
+        if (!expected) {
+            return res.status(500).json({ message: 'Hiányzik az ADMIN_PASSWORD beállítás.' });
+        }
+        if (!provided || provided !== expected) {
+            return res.status(401).json({ message: 'Hibás vagy hiányzó admin jelszó.' });
+        }
+        next();
+    } catch (err) {
+        console.error('Admin hitelesítési hiba:', err);
+        res.status(500).json({ message: 'Szerverhiba a hitelesítés során.' });
     }
-    next();
 }
 
 router.use(requireAdmin);
+
+router.post('/change-password', async (req, res) => {
+    const { newPassword } = req.body;
+
+    if (!newPassword || typeof newPassword !== 'string' || newPassword.trim().length < 6) {
+        return res.status(400).json({ message: 'Az új jelszónak legalább 6 karakter hosszúnak kell lennie.' });
+    }
+
+    const cleanPassword = newPassword.trim();
+
+    try {
+        await pool.query(
+            `INSERT INTO admin_settings (key, value)
+             VALUES ($1, $2)
+             ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+            ['admin_password', cleanPassword]
+        );
+        res.json({ message: 'Az admin jelszó sikeresen megváltozott!' });
+    } catch (err) {
+        console.error('Jelszóváltoztatási hiba:', err);
+        res.status(500).json({ message: 'Nem sikerült menteni az új jelszót.' });
+    }
+});
 
 router.get('/bookings', async (req, res) => {
     try {
