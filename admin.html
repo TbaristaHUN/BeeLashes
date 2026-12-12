@@ -30,10 +30,10 @@
 
         .admin-header {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            gap: 1rem;
+            text-align: center;
+            gap: 0.75rem;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
             border-bottom: 1px solid var(--border-subtle);
@@ -58,6 +58,13 @@
             margin-bottom: 0.4rem;
         }
 
+        .admin-panel h2,
+        .admin-subtitle,
+        .password-change-title,
+        .status-banner {
+            text-align: center;
+        }
+
         .admin-subtitle {
             font-size: 0.85rem;
             color: var(--text-secondary);
@@ -69,6 +76,7 @@
             flex-wrap: wrap;
             gap: 0.75rem;
             align-items: center;
+            justify-content: center;
             margin-bottom: 1.1rem;
         }
 
@@ -384,7 +392,6 @@
             <div class="admin-header">
                 <div>
                     <h1>Foglalások &amp; Ráérések</h1>
-                    <p class="admin-subtitle">BeeLashes – Bucskó Beáta • Szalon adminisztráció</p>
                 </div>
                 <span id="bookingCount" class="badge">0 foglalás</span>
             </div>
