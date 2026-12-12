@@ -15,6 +15,7 @@ app.use(express.json());
 
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/admin', adminRoutes);
+app.use(express.static(path.join(__dirname, '..')));
 
 app.get('/api/health', async (req, res) => {
     try {
